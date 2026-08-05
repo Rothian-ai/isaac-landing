@@ -9,6 +9,8 @@ export interface PipelineStage {
   label: string
   kicker: string
   detail: string
+  /** One-line version, used in the compact laws grid. */
+  short: string
   /** Terminology drawn from the product itself. */
   artifacts: string[]
   hue: string
@@ -17,6 +19,8 @@ export interface PipelineStage {
 export const PIPELINE: PipelineStage[] = [
   {
     id: 'brand',
+    short:
+      'Reads every page of your site and resolves it into one Brand DNA, with confidence and evidence attached.',
     index: 0,
     label: 'Brand analysis',
     kicker: 'Observation',
@@ -27,6 +31,8 @@ export const PIPELINE: PipelineStage[] = [
   },
   {
     id: 'strategy',
+    short:
+      'Infers the campaign type, goals, audience and offer from a single sentence, then plans the arc.',
     index: 1,
     label: 'Campaign strategy',
     kicker: 'First principles',
@@ -37,6 +43,8 @@ export const PIPELINE: PipelineStage[] = [
   },
   {
     id: 'content',
+    short:
+      'Captions, hashtags and production-ready image prompts, each post knowing its role in the story.',
     index: 2,
     label: 'AI content',
     kicker: 'Creation',
@@ -47,6 +55,8 @@ export const PIPELINE: PipelineStage[] = [
   },
   {
     id: 'variants',
+    short:
+      'Every channel written from scratch against its own rules — never one caption trimmed to fit.',
     index: 3,
     label: 'Platform variants',
     kicker: 'Adaptation',
@@ -57,6 +67,8 @@ export const PIPELINE: PipelineStage[] = [
   },
   {
     id: 'approval',
+    short:
+      'Role gates, scoped reviewer links and an activity trail that survives the audit.',
     index: 4,
     label: 'Approval',
     kicker: 'Governance',
@@ -67,6 +79,8 @@ export const PIPELINE: PipelineStage[] = [
   },
   {
     id: 'publish',
+    short:
+      'Scheduled to the minute and delivered natively, with per-channel status, retry and rollback.',
     index: 5,
     label: 'Publishing',
     kicker: 'Motion',
@@ -77,6 +91,8 @@ export const PIPELINE: PipelineStage[] = [
   },
   {
     id: 'analytics',
+    short:
+      'Reach, engagement, shares and saves synced back into one weighted rate you can trust.',
     index: 6,
     label: 'Analytics',
     kicker: 'Measurement',
@@ -87,6 +103,8 @@ export const PIPELINE: PipelineStage[] = [
   },
   {
     id: 'learning',
+    short:
+      'Scores every variant and returns ranked moves: scale, regenerate, sharpen, or wait for data.',
     index: 7,
     label: 'Continuous learning',
     kicker: 'Correction',

@@ -9,10 +9,9 @@ import { EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
-  { href: '#engine', label: 'The engine' },
   { href: '#catalyst', label: 'Try Isaac' },
-  { href: '#workflow', label: 'Workflow' },
-  { href: '#learning', label: 'Learning' },
+  { href: '#capabilities', label: 'What it does' },
+  { href: '#compare', label: 'Why Isaac' },
   { href: '#pricing', label: 'Pricing' },
 ]
 

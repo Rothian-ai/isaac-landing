@@ -7,14 +7,6 @@ import { Reveal } from '@/components/motion/Reveal'
 import { WordReveal } from '@/components/motion/WordReveal'
 import { EASE, VIEWPORT } from '@/lib/motion'
 
-const LOOP = [
-  { label: 'Publish', detail: 'Delivered natively, timestamped per channel' },
-  { label: 'Measure', detail: 'Reach, engagement, shares and saves sync back' },
-  { label: 'Score', detail: 'Every post and creative variant ranked' },
-  { label: 'Recommend', detail: 'Scale, regenerate, sharpen or wait' },
-  { label: 'Apply', detail: 'The next campaign starts smarter' },
-]
-
 const PROOF = [
   { to: 38, suffix: '%', label: 'lift in engagement rate over 90 days' },
   { to: 4.1, suffix: '×', label: 'content output per marketer', decimals: 1 },
@@ -55,34 +47,6 @@ export function ContinuousLearning() {
             </p>
           </Reveal>
         </div>
-
-        {/* The loop */}
-        <Reveal delay={0.1} className="mt-14">
-          <ol className="relative grid gap-3 md:grid-cols-5">
-            <span
-              aria-hidden
-              className="absolute left-0 right-0 top-[19px] hidden h-px bg-gradient-to-r from-catalyst-primary/10 via-catalyst-secondary/40 to-catalyst-violet/25 md:block"
-            />
-            {LOOP.map((s, i) => (
-              <motion.li
-                key={s.label}
-                className="relative"
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT}
-                transition={{ delay: i * 0.09, duration: 0.55, ease: EASE }}
-              >
-                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-catalyst-secondary/35 bg-void-100 font-mono text-xs text-catalyst-secondary">
-                  {i + 1}
-                </span>
-                <h3 className="mt-3 font-display text-base font-medium text-white">
-                  {s.label}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink-muted">{s.detail}</p>
-              </motion.li>
-            ))}
-          </ol>
-        </Reveal>
 
         <Reveal delay={0.1} amount={0.12} className="mt-14">
           <AnalyticsMockup />

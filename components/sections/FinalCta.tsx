@@ -1,12 +1,22 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, type Variants } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { IsaacAvatar } from '@/components/isaac/IsaacAvatar'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { Reveal } from '@/components/motion/Reveal'
 import { GravityField } from '@/components/visuals/GravityField'
-import { EASE } from '@/lib/motion'
+import { EASE, stagger, VIEWPORT } from '@/lib/motion'
+
+/**
+ * A line starts translated fully below its `overflow-hidden` mask, so its own
+ * intersection ratio is pinned at 0 — the trigger has to sit on the unclipped
+ * heading or the words never arrive. Same rule as WordReveal.
+ */
+const line: Variants = {
+  hidden: { y: '110%' },
+  show: { y: '0%', transition: { duration: 1, ease: EASE } },
+}
 
 export function FinalCta() {
   return (
@@ -32,31 +42,25 @@ export function FinalCta() {
             </div>
           </Reveal>
 
-          <h2 className="display-hero !text-[clamp(2.4rem,5.6vw,4.6rem)] text-balance">
+          <motion.h2
+            className="display-hero !text-[clamp(2.4rem,5.6vw,4.6rem)] text-balance"
+            initial="hidden"
+            whileInView="show"
+            viewport={VIEWPORT}
+            variants={stagger(0, 0.09)}
+          >
             <span className="line-mask">
-              <motion.span
-                className="inline-block"
-                initial={{ y: '110%' }}
-                whileInView={{ y: '0%' }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 1, ease: EASE }}
-              >
+              <motion.span className="inline-block" variants={line}>
                 Let&rsquo;s turn every idea
               </motion.span>
             </span>
             <br />
             <span className="line-mask">
-              <motion.span
-                className="gradient-text inline-block"
-                initial={{ y: '110%' }}
-                whileInView={{ y: '0%' }}
-                viewport={{ once: true, amount: 0.6 }}
-                transition={{ duration: 1, ease: EASE, delay: 0.09 }}
-              >
+              <motion.span className="gradient-text inline-block" variants={line}>
                 into a conversation.
               </motion.span>
             </span>
-          </h2>
+          </motion.h2>
 
           <Reveal delay={0.2}>
             <p className="lede mx-auto mt-7 max-w-xl text-pretty">

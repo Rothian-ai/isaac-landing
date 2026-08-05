@@ -6,20 +6,19 @@ const COLUMNS = [
   {
     title: 'Product',
     links: [
+      { label: 'Try Isaac', href: '#catalyst' },
+      { label: 'What Isaac handles', href: '#capabilities' },
       { label: 'The Gravity Engine', href: '#engine' },
-      { label: 'Brand discovery', href: '#brand' },
-      { label: 'Content studio', href: '#studio' },
-      { label: 'Workflow & approvals', href: '#workflow' },
       { label: 'Analytics & learning', href: '#learning' },
+      { label: 'Meet Isaac', href: '#isaac' },
     ],
   },
   {
     title: 'Platform',
     links: [
       { label: 'Workspace dashboard', href: '#workspace' },
-      { label: 'Editorial calendar', href: '#calendar' },
       { label: 'Publishing destinations', href: '#channels' },
-      { label: 'Organisations & roles', href: '#workflow' },
+      { label: 'Why Isaac', href: '#compare' },
       { label: 'Pricing', href: '#pricing' },
       { label: 'FAQ', href: '#faq' },
     ],

@@ -28,7 +28,7 @@ export function Testimonials() {
           </h2>
         </div>
 
-        <ul className="mt-14 grid gap-4 md:grid-cols-2">
+        <ul className="mt-14 grid gap-4 md:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
             <motion.li
               key={t.name}

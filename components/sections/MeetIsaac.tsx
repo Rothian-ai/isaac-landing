@@ -18,30 +18,19 @@ const TRAITS = [
   'Quietly intelligent',
 ]
 
-const CAPABILITIES = [
+/** How he works, not what he ships — the capabilities live further down. */
+const METHOD = [
   {
-    title: 'Brand-aware creation',
-    body: 'Every sentence is written against your Brand DNA — tone, positioning, archetype and audience — not a generic prompt.',
+    step: 'Reads first',
+    body: 'Your site, your products, your last ninety days of results — before a single suggestion.',
   },
   {
-    title: 'Campaign planning',
-    body: 'Isaac plans the whole arc before writing a word: what each post is for, and how it builds on the one before it.',
+    step: 'Plans second',
+    body: 'The whole arc, decided up front: what each post is for and how it builds on the one before it.',
   },
   {
-    title: 'Editorial strategy',
-    body: 'Cadence, format mix and channel weighting decided from what has actually worked for you, not a default template.',
-  },
-  {
-    title: 'Cross-channel publishing',
-    body: 'Fourteen destinations, each written natively, scheduled to the minute and delivered without leaving the workspace.',
-  },
-  {
-    title: 'Performance optimisation',
-    body: 'Variants scored against real reach and engagement, with a ranked set of moves and the confidence behind each one.',
-  },
-  {
-    title: 'Continuous learning',
-    body: 'What worked last month changes what Isaac writes next month. The system has a memory, and it uses it.',
+    step: 'Measures always',
+    body: 'What worked last month changes what he writes next month. The system has a memory and uses it.',
   },
 ]
 
@@ -114,25 +103,29 @@ export function MeetIsaac() {
             </Reveal>
 
             <motion.ul
-              className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-white/[0.07] sm:grid-cols-2"
-              variants={stagger(0.05, 0.08)}
+              className="mt-10 space-y-px overflow-hidden rounded-2xl border border-white/[0.07]"
+              variants={stagger(0.05, 0.1)}
               initial="hidden"
               whileInView="show"
               viewport={VIEWPORT}
             >
-              {CAPABILITIES.map((c, i) => (
+              {METHOD.map((m, i) => (
                 <motion.li
-                  key={c.title}
+                  key={m.step}
                   variants={fadeUp}
-                  className="edge-light group relative bg-white/[0.022] p-6 transition-colors duration-500 hover:bg-white/[0.05]"
+                  className="edge-light flex gap-5 bg-white/[0.022] p-5 transition-colors duration-500 hover:bg-white/[0.05]"
                 >
-                  <span className="font-mono text-2xs text-catalyst-secondary/70">
+                  <span className="mt-0.5 font-mono text-2xs text-catalyst-secondary/70">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <h3 className="mt-2 font-display text-base font-medium text-white">
-                    {c.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">{c.body}</p>
+                  <div>
+                    <h3 className="font-display text-base font-medium text-white">
+                      {m.step}
+                    </h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                      {m.body}
+                    </p>
+                  </div>
                 </motion.li>
               ))}
             </motion.ul>

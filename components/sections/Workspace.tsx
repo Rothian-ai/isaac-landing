@@ -23,19 +23,19 @@ const POINTS = [
   },
 ]
 
-/** The rest of the product, one click away — each screen gets its own section below. */
+/** The rest of the product, one click away. */
 const SCREENS = [
-  { label: 'Brand Intelligence', href: '#brand' },
-  { label: 'Content Studio', href: '#studio' },
-  { label: 'Campaign board', href: '#workflow' },
-  { label: 'Approvals & review', href: '#workflow' },
-  { label: 'Editorial calendar', href: '#calendar' },
+  { label: 'Brand Intelligence', href: '#capabilities' },
+  { label: 'Content Studio', href: '#capabilities' },
+  { label: 'Campaign board', href: '#capabilities' },
+  { label: 'Editorial calendar', href: '#capabilities' },
+  { label: 'Approvals & review', href: '#capabilities' },
   { label: 'Reports', href: '#learning' },
 ]
 
 export function Workspace() {
   return (
-    <section id="workspace" className="section-tight relative">
+    <section id="workspace" className="section relative">
       <Aurora intensity="soft" />
 
       <div className="container relative">

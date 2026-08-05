@@ -177,15 +177,19 @@ export function OrbitLifecycle({ className }: { className?: string }) {
 
           {/* Core — Isaac sits here as HTML, so only the field is drawn */}
           <circle cx={C.x} cy={C.y} r="96" fill="url(#ol-core)" opacity="0.55" />
+          {/* Scale, not `r` — animating the attribute leaves it undefined
+              between repeat cycles and the browser rejects the frame. */}
           <motion.circle
             cx={C.x}
             cy={C.y}
-            r="66"
+            r={66}
             fill="none"
             stroke="#a5b4fc"
             strokeOpacity="0.5"
             strokeWidth="1"
-            animate={reduced ? undefined : { r: [66, 104], opacity: [0.5, 0] }}
+            vectorEffect="non-scaling-stroke"
+            style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+            animate={reduced ? undefined : { scale: [1, 104 / 66], opacity: [0.5, 0] }}
             transition={{ duration: 3.2, repeat: Infinity, ease: EASE }}
           />
 

@@ -161,7 +161,9 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.4, ease: EASE, delay: 0.5 }}
-          className="relative mx-auto mt-4 max-w-5xl md:-mt-4 lg:-mt-10"
+          // Clearance for the copy's downward drift: at full scroll it travels
+          // 140px while the orbit grows into the space above it.
+          className="relative mx-auto mt-4 max-w-5xl md:mt-8 lg:mt-4"
         >
           <OrbitLifecycle />
         </motion.div>

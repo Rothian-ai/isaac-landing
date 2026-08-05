@@ -1,14 +1,11 @@
 import { Hero } from '@/components/sections/Hero'
-import { Problem } from '@/components/sections/Problem'
+import { Capabilities } from '@/components/sections/Capabilities'
 import { MeetIsaac } from '@/components/sections/MeetIsaac'
-import { GravityEngine } from '@/components/sections/GravityEngine'
 import { CatalystDemo } from '@/components/sections/CatalystDemo'
-import { BrandDiscovery } from '@/components/sections/BrandDiscovery'
-import { ContentStudio } from '@/components/sections/ContentStudio'
-import { WorkflowSection } from '@/components/sections/WorkflowSection'
-import { Publishing } from '@/components/sections/Publishing'
-import { ContinuousLearning } from '@/components/sections/ContinuousLearning'
 import { Workspace } from '@/components/sections/Workspace'
+import { GravityEngine } from '@/components/sections/GravityEngine'
+import { Comparison } from '@/components/sections/Comparison'
+import { ContinuousLearning } from '@/components/sections/ContinuousLearning'
 import { Testimonials } from '@/components/sections/Testimonials'
 import { Pricing } from '@/components/sections/Pricing'
 import { Faq } from '@/components/sections/Faq'
@@ -18,16 +15,14 @@ export default function Page() {
   return (
     <>
       <Hero />
-      {/* The product, immediately — before any argument about why it exists. */}
-      <Workspace />
-      <Problem />
+      {/* What it does, then who Isaac is, then proof — the workspace is where
+          it all lives, so it lands after you have seen a campaign assemble. */}
+      <Capabilities />
       <MeetIsaac />
-      <GravityEngine />
       <CatalystDemo />
-      <BrandDiscovery />
-      <ContentStudio />
-      <WorkflowSection />
-      <Publishing />
+      <Workspace />
+      <GravityEngine />
+      <Comparison />
       <ContinuousLearning />
       <Testimonials />
       <Pricing />

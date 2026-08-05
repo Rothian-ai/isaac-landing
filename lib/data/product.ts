@@ -332,15 +332,6 @@ export const TESTIMONIALS = [
     metric: '+38%',
     metricLabel: 'engagement rate, 90 days',
   },
-  {
-    quote:
-      'Fourteen destinations from one calendar. Our TikTok copy no longer reads like LinkedIn copy with the suit taken off.',
-    name: 'Sofia Vidal',
-    role: 'Social Director, Aperture',
-    avatar: '/images/avatars/sv.svg',
-    metric: '14 channels',
-    metricLabel: 'from a single campaign',
-  },
 ]
 
 // ------------------------------------------------------------------ Pricing
