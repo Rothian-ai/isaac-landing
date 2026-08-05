@@ -7,6 +7,8 @@ import { cn } from '@/lib/utils'
 
 interface IsaacAvatarProps {
   size?: number
+  /** Fill the parent instead of using a fixed pixel size. */
+  fluid?: boolean
   className?: string
   /** Orbital rings that turn slowly around him. */
   rings?: boolean
@@ -18,6 +20,7 @@ interface IsaacAvatarProps {
 /** Circular Isaac, framed by his own small gravity system. */
 export function IsaacAvatar({
   size = 96,
+  fluid = false,
   className,
   rings = true,
   pulse = false,
@@ -25,11 +28,15 @@ export function IsaacAvatar({
 }: IsaacAvatarProps) {
   const reduced = usePrefersReducedMotion()
   const ringInset = Math.round(size * 0.03)
+  const box = fluid ? { width: '100%', height: '100%' } : { width: size, height: size }
+  const inner = fluid
+    ? { width: '94%', height: '94%' }
+    : { width: size - ringInset * 2, height: size - ringInset * 2 }
 
   return (
     <span
       className={cn('relative inline-flex shrink-0 items-center justify-center', className)}
-      style={{ width: size, height: size }}
+      style={box}
     >
       {/* Gravity glow */}
       <span
@@ -85,12 +92,14 @@ export function IsaacAvatar({
       <span
         className="relative overflow-hidden rounded-full ring-1 ring-inset ring-white/15"
         style={{
-          width: size - ringInset * 2,
-          height: size - ringInset * 2,
+          ...inner,
           background: 'radial-gradient(circle at 50% 30%, #1e1b4b, #05080f)',
         }}
       >
-        <IsaacMedia sizes={`${size}px`} priority={priority} />
+        <IsaacMedia
+          sizes={fluid ? '(max-width: 768px) 40vw, 220px' : `${size}px`}
+          priority={priority}
+        />
       </span>
     </span>
   )

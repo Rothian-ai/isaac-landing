@@ -60,7 +60,7 @@ export function WordReveal({
         const isHighlight = lower.includes(w.replace(/[^\w'-]/g, '').toLowerCase())
         return (
           <Fragment key={`${w}-${i}`}>
-            <span className="inline-block overflow-hidden align-bottom">
+            <span className="line-mask">
               <motion.span
                 className={cn('inline-block', isHighlight && 'gradient-text')}
                 variants={word}

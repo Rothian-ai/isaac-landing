@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useAnimationFrame } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
+import { IsaacAvatar } from '@/components/isaac/IsaacAvatar'
 import { PIPELINE } from '@/lib/data/pipeline'
 import { EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
@@ -10,7 +11,7 @@ import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMo
 const VB = { w: 900, h: 620 }
 const C = { x: 450, y: 310 }
 const RX = 372
-const RY = 214
+const RY = 228
 const TILT = (-11 * Math.PI) / 180
 const N = PIPELINE.length
 const DWELL = 2600
@@ -174,20 +175,19 @@ export function OrbitLifecycle({ className }: { className?: string }) {
             />
           ))}
 
-          {/* Core */}
-          <circle cx={C.x} cy={C.y} r="76" fill="url(#ol-core)" opacity="0.5" />
+          {/* Core — Isaac sits here as HTML, so only the field is drawn */}
+          <circle cx={C.x} cy={C.y} r="96" fill="url(#ol-core)" opacity="0.55" />
           <motion.circle
             cx={C.x}
             cy={C.y}
-            r="30"
+            r="66"
             fill="none"
             stroke="#a5b4fc"
             strokeOpacity="0.5"
             strokeWidth="1"
-            animate={reduced ? undefined : { r: [30, 62], opacity: [0.55, 0] }}
-            transition={{ duration: 2.8, repeat: Infinity, ease: EASE }}
+            animate={reduced ? undefined : { r: [66, 104], opacity: [0.5, 0] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: EASE }}
           />
-          <circle cx={C.x} cy={C.y} r="17" fill="#e0e7ff" />
 
           {/* Comet */}
           {!reduced && (
@@ -244,9 +244,15 @@ export function OrbitLifecycle({ className }: { className?: string }) {
           )
         })}
 
-        {/* Core readout */}
-        {/* Sits just below the core so the readout never collides with it. */}
-        <div className="pointer-events-none absolute left-1/2 top-1/2 w-[268px] -translate-x-1/2 pt-12 text-center">
+        {/* Isaac at the centre — everything else is in orbit around him. */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 w-[17%] -translate-x-1/2 -translate-y-1/2">
+          <div className="relative aspect-square">
+            <IsaacAvatar fluid rings={false} priority />
+          </div>
+        </div>
+
+        {/* Core readout — sits clear of his portrait */}
+        <div className="pointer-events-none absolute left-1/2 top-1/2 w-[268px] -translate-x-1/2 pt-[10.5%] text-center">
           <AnimatePresence mode="wait">
             <motion.div
               key={stage.id}
@@ -277,6 +283,13 @@ export function OrbitLifecycle({ className }: { className?: string }) {
       </div>
 
       {/* ---------------- Mobile: the same sequence as a vertical flow ---------------- */}
+      <div className="mb-7 flex flex-col items-center md:hidden">
+        <IsaacAvatar size={124} pulse priority />
+        <p className="mt-4 font-mono text-2xs uppercase tracking-[0.24em] text-catalyst-secondary/90">
+          Isaac orchestrates
+        </p>
+      </div>
+
       <ol
         className="relative space-y-2 md:hidden"
         aria-label="How Isaac orchestrates a campaign"

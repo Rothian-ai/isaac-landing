@@ -33,7 +33,7 @@ export function FinalCta() {
           </Reveal>
 
           <h2 className="display-hero !text-[clamp(2.4rem,5.6vw,4.6rem)] text-balance">
-            <span className="inline-block overflow-hidden align-bottom">
+            <span className="line-mask">
               <motion.span
                 className="inline-block"
                 initial={{ y: '110%' }}
@@ -45,7 +45,7 @@ export function FinalCta() {
               </motion.span>
             </span>
             <br />
-            <span className="inline-block overflow-hidden align-bottom">
+            <span className="line-mask">
               <motion.span
                 className="gradient-text inline-block"
                 initial={{ y: '110%' }}

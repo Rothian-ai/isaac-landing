@@ -257,6 +257,18 @@
     @apply relative py-16 [overflow:clip] md:py-24;
   }
 
+  /**
+   * Reveal mask for kinetic type. The clip box is the line box, and with a
+   * line-height below 1 that box ends at the baseline — so descenders (g, y, p)
+   * get sliced off. Extend the box downward, then pull the extra back out of
+   * the layout so line spacing is untouched.
+   */
+  .line-mask {
+    @apply inline-block overflow-hidden align-bottom;
+    padding-bottom: 0.22em;
+    margin-bottom: -0.22em;
+  }
+
   .rule {
     @apply h-px w-full;
     background: linear-gradient(

@@ -1,9 +1,8 @@
 'use client'
 
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { ArrowRight, Play } from 'lucide-react'
+import { ArrowRight, Play, Sparkles } from 'lucide-react'
 import { useRef } from 'react'
-import { IsaacAvatar } from '@/components/isaac/IsaacAvatar'
 import { Magnetic } from '@/components/motion/Magnetic'
 import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion'
 import { Aurora } from '@/components/visuals/Aurora'
@@ -56,9 +55,9 @@ export function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: EASE, delay: 0.1 }}
-            className="chip-accent group mb-7 !py-1 !pl-1 hover:border-catalyst-secondary/60"
+            className="chip-accent group mb-7 hover:border-catalyst-secondary/60"
           >
-            <IsaacAvatar size={22} rings={false} priority />
+            <Sparkles size={13} className="text-catalyst-accent" />
             <span>Meet Isaac — your brand&rsquo;s new teammate</span>
             <ArrowRight
               size={12}
@@ -68,7 +67,7 @@ export function Hero() {
 
           <h1 className="display-hero text-balance">
             {['Great', 'marketing', 'is'].map((w, i) => (
-              <span key={w} className="inline-block overflow-hidden align-bottom">
+              <span key={w} className="line-mask">
                 <motion.span
                   className="inline-block"
                   initial={{ y: '110%' }}
@@ -79,7 +78,7 @@ export function Hero() {
                 </motion.span>
               </span>
             ))}
-            <span className="inline-block overflow-hidden align-bottom">
+            <span className="line-mask">
               <motion.span
                 className="gradient-text inline-block"
                 initial={{ y: '110%' }}
@@ -90,7 +89,7 @@ export function Hero() {
               </motion.span>
             </span>
             <br />
-            <span className="inline-block overflow-hidden align-bottom">
+            <span className="line-mask">
               <motion.span
                 className="inline-block"
                 initial={{ y: '110%' }}
@@ -136,16 +135,23 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, ease: EASE, delay: 0.9 }}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs text-ink-faint"
+            className="mt-10 flex flex-col items-center gap-3.5"
           >
-            <span>Publishes natively to</span>
-            <span className="flex items-center gap-2">
-              {STRIP.map((id) => (
-                <PlatformGlyph key={id} id={id} size={15} className="opacity-80" />
-              ))}
+            <span className="font-mono text-2xs uppercase tracking-[0.24em] text-ink-faint">
+              Publishes natively to
             </span>
-            <span className="text-ink-muted">
-              and {PLATFORMS.length - STRIP.length} more
+            <span className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+              {STRIP.map((id) => (
+                <PlatformGlyph
+                  key={id}
+                  id={id}
+                  size={24}
+                  className="opacity-85 transition-opacity duration-300 hover:opacity-100"
+                />
+              ))}
+              <span className="text-sm text-ink-muted">
+                +{PLATFORMS.length - STRIP.length} more
+              </span>
             </span>
           </motion.div>
         </motion.div>

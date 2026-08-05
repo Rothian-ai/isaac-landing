@@ -18,6 +18,8 @@ export default function Page() {
   return (
     <>
       <Hero />
+      {/* The product, immediately — before any argument about why it exists. */}
+      <Workspace />
       <Problem />
       <MeetIsaac />
       <GravityEngine />
@@ -27,7 +29,6 @@ export default function Page() {
       <WorkflowSection />
       <Publishing />
       <ContinuousLearning />
-      <Workspace />
       <Testimonials />
       <Pricing />
       <Faq />
