@@ -95,6 +95,19 @@
     @apply inline-flex items-center gap-2 font-mono text-2xs uppercase tracking-[0.24em] text-catalyst-secondary/80;
   }
 
+  /**
+   * `background-clip: text` paints the glyphs only where the background box
+   * reaches. With a display line-height below 1 a descender (g, y, p) hangs
+   * below that box and is simply never painted — it reads as a sliced letter.
+   * Solid text has no such limit, so only gradient words show it. Extend the
+   * box downward, then pull the extra back out so layout is untouched.
+   */
+  .gradient-text,
+  .gradient-text-soft {
+    padding-bottom: 0.18em;
+    margin-bottom: -0.18em;
+  }
+
   .gradient-text {
     @apply bg-clip-text text-transparent;
     background-image: linear-gradient(
