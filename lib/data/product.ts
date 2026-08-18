@@ -304,12 +304,18 @@ export const APPROVALS: ApprovalItem[] = [
 ]
 
 // ------------------------------------------------------------------ CTA
+/** Every "Book a demo" on the page points at the Cal.com scheduler. */
+export const BOOK_DEMO_HREF = 'https://cal.com/rothiandigital/isaac-product-demo'
+
 /**
- * Every "Book a demo" on the page points here. Swap this one constant for the
- * real scheduler link (Calendly, HubSpot, Cal.com) when it exists — until then
- * it drops visitors at the closing section.
+ * Spread onto every booking link. The scheduler is a third-party page, so it
+ * opens in a new tab and `noopener` keeps it off our `window`.
  */
-export const BOOK_DEMO_HREF = '#cta'
+export const BOOK_DEMO_LINK = {
+  href: BOOK_DEMO_HREF,
+  target: '_blank',
+  rel: 'noopener noreferrer',
+} as const
 
 // ------------------------------------------------------------------ Testimonials
 export const TESTIMONIALS = [

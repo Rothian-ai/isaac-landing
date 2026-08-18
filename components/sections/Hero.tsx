@@ -11,7 +11,7 @@ import { GridBackdrop } from '@/components/visuals/GridBackdrop'
 import { OrbitLifecycle } from '@/components/visuals/OrbitLifecycle'
 import { PlatformGlyph } from '@/components/ui/PlatformGlyph'
 import { PLATFORMS } from '@/lib/data/platforms'
-import { BOOK_DEMO_HREF } from '@/lib/data/product'
+import { BOOK_DEMO_LINK } from '@/lib/data/product'
 import { EASE } from '@/lib/motion'
 
 const STRIP = [
@@ -121,10 +121,7 @@ export function Hero() {
             className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
           >
             <Magnetic strength={0.24} className="w-full sm:w-auto">
-              <a
-                href={BOOK_DEMO_HREF}
-                className="btn-primary w-full !px-7 !py-3.5 sm:w-auto"
-              >
+              <a {...BOOK_DEMO_LINK} className="btn-primary w-full !px-7 !py-3.5 sm:w-auto">
                 Book a demo
                 <ArrowRight size={16} />
               </a>

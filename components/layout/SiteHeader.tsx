@@ -5,7 +5,7 @@ import { Menu, X } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
 import { Magnetic } from '@/components/motion/Magnetic'
-import { BOOK_DEMO_HREF } from '@/lib/data/product'
+import { BOOK_DEMO_LINK } from '@/lib/data/product'
 import { EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
@@ -84,7 +84,7 @@ export function SiteHeader() {
 
           <div className="flex items-center gap-2">
             <Magnetic strength={0.2} className="hidden sm:inline-block">
-              <a href={BOOK_DEMO_HREF} className="btn-primary !px-5 !py-2.5 !text-[13px]">
+              <a {...BOOK_DEMO_LINK} className="btn-primary !px-5 !py-2.5 !text-[13px]">
                 Book a demo
               </a>
             </Magnetic>
@@ -134,7 +134,7 @@ export function SiteHeader() {
                 </motion.a>
               ))}
               <motion.a
-                href={BOOK_DEMO_HREF}
+                {...BOOK_DEMO_LINK}
                 onClick={() => setOpen(false)}
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}

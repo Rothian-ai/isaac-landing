@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import { PLATFORMS } from '@/lib/data/platforms'
 import { PlatformGlyph } from '@/components/ui/PlatformGlyph'
+import { BOOK_DEMO_HREF } from '@/lib/data/product'
 
 const COLUMNS = [
   {
@@ -19,7 +20,7 @@ const COLUMNS = [
       { label: 'Workspace dashboard', href: '#workspace' },
       { label: 'Publishing destinations', href: '#channels' },
       { label: 'Why Isaac', href: '#compare' },
-      { label: 'Book a demo', href: '#cta' },
+      { label: 'Book a demo', href: BOOK_DEMO_HREF, external: true },
       { label: 'FAQ', href: '#faq' },
     ],
   },
@@ -82,6 +83,9 @@ export function SiteFooter() {
                   <li key={l.label}>
                     <a
                       href={l.href}
+                      {...('external' in l && l.external
+                        ? { target: '_blank', rel: 'noopener noreferrer' }
+                        : {})}
                       className="text-sm text-ink-muted transition-colors duration-300 hover:text-white"
                     >
                       {l.label}

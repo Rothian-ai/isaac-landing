@@ -4,7 +4,7 @@ import { motion, type Variants } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { IsaacAvatar } from '@/components/isaac/IsaacAvatar'
 import { Magnetic } from '@/components/motion/Magnetic'
-import { BOOK_DEMO_HREF } from '@/lib/data/product'
+import { BOOK_DEMO_LINK } from '@/lib/data/product'
 import { Reveal } from '@/components/motion/Reveal'
 import { GravityField } from '@/components/visuals/GravityField'
 import { EASE, stagger, VIEWPORT } from '@/lib/motion'
@@ -74,7 +74,7 @@ export function FinalCta() {
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Magnetic strength={0.26} className="w-full sm:w-auto">
                 <a
-                  href={BOOK_DEMO_HREF}
+                  {...BOOK_DEMO_LINK}
                   className="btn-primary w-full !px-8 !py-4 !text-[15px] sm:w-auto"
                 >
                   Book a demo
