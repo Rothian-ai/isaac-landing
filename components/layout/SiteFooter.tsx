@@ -19,7 +19,7 @@ const COLUMNS = [
       { label: 'Workspace dashboard', href: '#workspace' },
       { label: 'Publishing destinations', href: '#channels' },
       { label: 'Why Isaac', href: '#compare' },
-      { label: 'Pricing', href: '#pricing' },
+      { label: 'Book a demo', href: '#cta' },
       { label: 'FAQ', href: '#faq' },
     ],
   },

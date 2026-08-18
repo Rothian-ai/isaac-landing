@@ -4,6 +4,7 @@ import { motion, type Variants } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { IsaacAvatar } from '@/components/isaac/IsaacAvatar'
 import { Magnetic } from '@/components/motion/Magnetic'
+import { BOOK_DEMO_HREF } from '@/lib/data/product'
 import { Reveal } from '@/components/motion/Reveal'
 import { GravityField } from '@/components/visuals/GravityField'
 import { EASE, stagger, VIEWPORT } from '@/lib/motion'
@@ -64,8 +65,8 @@ export function FinalCta() {
 
           <Reveal delay={0.2}>
             <p className="lede mx-auto mt-7 max-w-xl text-pretty">
-              Connect a website, watch Isaac learn the brand, and have a full campaign in
-              front of your team before the end of the afternoon.
+              Bring a website and a campaign you have been putting off. In thirty minutes
+              you will watch Isaac learn the brand and build it in front of you.
             </p>
           </Reveal>
 
@@ -73,22 +74,22 @@ export function FinalCta() {
             <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Magnetic strength={0.26} className="w-full sm:w-auto">
                 <a
-                  href="#catalyst"
+                  href={BOOK_DEMO_HREF}
                   className="btn-primary w-full !px-8 !py-4 !text-[15px] sm:w-auto"
                 >
-                  Start free
+                  Book a demo
                   <ArrowRight size={16} />
                 </a>
               </Magnetic>
-              <a href="#pricing" className="btn-ghost w-full !py-4 sm:w-auto">
-                Compare plans
+              <a href="#catalyst" className="btn-ghost w-full !py-4 sm:w-auto">
+                Try Isaac now
               </a>
             </div>
           </Reveal>
 
           <Reveal delay={0.4}>
             <p className="mt-7 text-xs text-ink-faint">
-              Free for individuals · Set up in minutes · 14 publishing destinations
+              30 minutes · Your brand, not a canned deck · 14 publishing destinations
             </p>
           </Reveal>
         </div>

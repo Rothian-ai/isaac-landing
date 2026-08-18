@@ -7,7 +7,6 @@ import { GravityEngine } from '@/components/sections/GravityEngine'
 import { Comparison } from '@/components/sections/Comparison'
 import { ContinuousLearning } from '@/components/sections/ContinuousLearning'
 import { Testimonials } from '@/components/sections/Testimonials'
-import { Pricing } from '@/components/sections/Pricing'
 import { Faq } from '@/components/sections/Faq'
 import { FinalCta } from '@/components/sections/FinalCta'
 
@@ -25,7 +24,6 @@ export default function Page() {
       <Comparison />
       <ContinuousLearning />
       <Testimonials />
-      <Pricing />
       <Faq />
       <FinalCta />
     </>

@@ -303,6 +303,14 @@ export const APPROVALS: ApprovalItem[] = [
   },
 ]
 
+// ------------------------------------------------------------------ CTA
+/**
+ * Every "Book a demo" on the page points here. Swap this one constant for the
+ * real scheduler link (Calendly, HubSpot, Cal.com) when it exists — until then
+ * it drops visitors at the closing section.
+ */
+export const BOOK_DEMO_HREF = '#cta'
+
 // ------------------------------------------------------------------ Testimonials
 export const TESTIMONIALS = [
   {
@@ -331,116 +339,6 @@ export const TESTIMONIALS = [
     avatar: '/images/avatars/al.svg',
     metric: '+38%',
     metricLabel: 'engagement rate, 90 days',
-  },
-]
-
-// ------------------------------------------------------------------ Pricing
-/**
- * ⚠️ THE ONLY UNVERIFIED NUMBERS ON THIS PAGE — set these before launch.
- *
- * Plan names and every quota below are real: they come straight from the
- * platform's `PLANS` map in lib/rate-limiting/campaign-creation.ts
- * (daily / monthly campaign limits, posts-per-campaign cap, monthly AI spend
- * ceiling). What the platform does NOT define anywhere is what a customer pays
- * — there is no billing, no Stripe, no price column. These figures are
- * placeholders chosen to look plausible next to the AI cost ceilings.
- */
-export const PLACEHOLDER_PRICES = {
-  free: '€0',
-  starter: '€29',
-  professional: '€99',
-  enterprise: 'Custom',
-} as const
-
-export interface PricingTier {
-  id: string
-  name: string
-  price: string
-  cadence: string
-  blurb: string
-  /** Verbatim from the platform's plan quotas. */
-  quotas: { label: string; value: string }[]
-  features: string[]
-  cta: string
-  featured: boolean
-}
-
-export const PRICING: PricingTier[] = [
-  {
-    id: 'free',
-    name: 'Free',
-    price: PLACEHOLDER_PRICES.free,
-    cadence: 'for individuals',
-    blurb: 'A personal workspace with the whole generation pipeline in it.',
-    quotas: [
-      { label: 'Campaigns', value: '2 / day · 10 / month' },
-      { label: 'Posts per campaign', value: 'up to 10' },
-    ],
-    features: [
-      'Brand DNA from a website scan',
-      'Lightweight workflow',
-      'Editorial calendar',
-      'Native publishing',
-    ],
-    cta: 'Start free',
-    featured: false,
-  },
-  {
-    id: 'starter',
-    name: 'Starter',
-    price: PLACEHOLDER_PRICES.starter,
-    cadence: 'per workspace / month',
-    blurb: 'For one marketer running a steady drumbeat across a few channels.',
-    quotas: [
-      { label: 'Campaigns', value: '10 / day · 100 / month' },
-      { label: 'Posts per campaign', value: 'up to 20' },
-    ],
-    features: [
-      'AI image and carousel generation',
-      'All 14 publishing destinations',
-      'External reviewer links',
-      'Analytics sync',
-    ],
-    cta: 'Start free trial',
-    featured: false,
-  },
-  {
-    id: 'professional',
-    name: 'Professional',
-    price: PLACEHOLDER_PRICES.professional,
-    cadence: 'per workspace / month',
-    blurb: 'For teams who need approvals, roles and a trail behind every post.',
-    quotas: [
-      { label: 'Campaigns', value: '50 / day · 500 / month' },
-      { label: 'Posts per campaign', value: 'up to 30' },
-    ],
-    features: [
-      'Collaborative workflow + role gates',
-      'Separation of duties on approvals',
-      'Product library and product-aware content',
-      'Optimisation recommendations',
-    ],
-    cta: 'Start free trial',
-    featured: true,
-  },
-  {
-    id: 'enterprise',
-    name: 'Enterprise',
-    price: PLACEHOLDER_PRICES.enterprise,
-    cadence: 'for organisations',
-    blurb: 'Multi-brand governance and the volume to match.',
-    quotas: [
-      { label: 'Campaigns', value: '1,000 / day · 10,000 / month' },
-      { label: 'Posts per campaign', value: 'up to 50' },
-    ],
-    features: [
-      'Multiple brand pages + governance',
-      'Organisation roles and audit trail',
-      'Priority AI capacity',
-      'Named success partner',
-    ],
-    cta: 'Talk to us',
-    featured: false,
   },
 ]
 

@@ -5,14 +5,15 @@ import { Menu, X } from 'lucide-react'
 import Image from 'next/image'
 import { useState } from 'react'
 import { Magnetic } from '@/components/motion/Magnetic'
+import { BOOK_DEMO_HREF } from '@/lib/data/product'
 import { EASE } from '@/lib/motion'
 import { cn } from '@/lib/utils'
 
 const LINKS = [
-  { href: '#catalyst', label: 'Try Isaac' },
   { href: '#capabilities', label: 'What it does' },
+  { href: '#catalyst', label: 'Try Isaac' },
   { href: '#compare', label: 'Why Isaac' },
-  { href: '#pricing', label: 'Pricing' },
+  { href: '#faq', label: 'FAQ' },
 ]
 
 export function SiteHeader() {
@@ -82,15 +83,9 @@ export function SiteHeader() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href="#cta"
-              className="hidden rounded-full px-4 py-2 text-sm text-ink-muted transition-colors hover:text-white sm:inline-flex"
-            >
-              Sign in
-            </a>
             <Magnetic strength={0.2} className="hidden sm:inline-block">
-              <a href="#cta" className="btn-primary !px-5 !py-2.5 !text-[13px]">
-                Start free
+              <a href={BOOK_DEMO_HREF} className="btn-primary !px-5 !py-2.5 !text-[13px]">
+                Book a demo
               </a>
             </Magnetic>
             <button
@@ -139,14 +134,14 @@ export function SiteHeader() {
                 </motion.a>
               ))}
               <motion.a
-                href="#cta"
+                href={BOOK_DEMO_HREF}
                 onClick={() => setOpen(false)}
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4, duration: 0.5, ease: EASE }}
                 className="btn-primary mt-8 w-full"
               >
-                Start free
+                Book a demo
               </motion.a>
             </nav>
           </motion.div>
