@@ -41,7 +41,12 @@ export const metadata: Metadata = {
     'content optimisation',
   ],
   icons: {
-    icon: [{ url: '/icons/favicon.svg', type: 'image/svg+xml' }],
+    icon: [
+      { url: '/icons/favicon.svg', type: 'image/svg+xml' },
+      { url: '/icons/icon-32.png', type: 'image/png', sizes: '32x32' },
+      { url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
   },
   openGraph: {
     type: 'website',

@@ -52,18 +52,14 @@ export function SiteFooter() {
       <div className="container relative py-16 md:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <div className="flex items-center gap-2.5">
-              <Image
-                src="/icons/isaac-mark.svg"
-                alt=""
-                width={28}
-                height={28}
-                loading="lazy"
-              />
-              <span className="font-display text-lg font-semibold tracking-tight text-white">
-                Isaac
-              </span>
-            </div>
+            <Image
+              src="/images/brand/isaac-wordmark.png"
+              alt="Isaac"
+              width={336}
+              height={138}
+              loading="lazy"
+              className="h-[34px] w-auto"
+            />
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-muted">
               The Social Catalyst. Isaac creates, schedules and improves social content that
               keeps brands visible, relevant and engaging.

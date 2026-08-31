@@ -49,24 +49,19 @@ export function SiteHeader() {
 
           <a
             href="#top"
-            className="group flex items-center gap-2.5"
+            className="group flex items-center gap-3"
             aria-label="Isaac — home"
           >
             <Image
-              src="/icons/isaac-mark.svg"
+              src="/images/brand/isaac-wordmark.png"
               alt=""
-              width={30}
-              height={30}
+              width={336}
+              height={138}
               priority
-              className="transition-transform duration-700 group-hover:rotate-180"
+              className="h-[30px] w-auto shrink-0 transition-opacity duration-300 group-hover:opacity-80"
             />
-            <span className="flex items-baseline gap-2">
-              <span className="font-display text-[17px] font-semibold tracking-tight text-white">
-                Isaac
-              </span>
-              <span className="hidden font-mono text-2xs uppercase tracking-[0.2em] text-ink-faint sm:inline">
-                Social Catalyst
-              </span>
+            <span className="hidden font-mono text-2xs uppercase tracking-[0.2em] text-ink-faint sm:inline">
+              Social Catalyst
             </span>
           </a>
 
